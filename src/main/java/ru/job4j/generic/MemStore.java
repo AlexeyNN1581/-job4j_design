@@ -9,7 +9,9 @@ public final class MemStore<T extends Base> implements Store<T> {
 
     @Override
     public void add(T model) {
-        storage.put(model.getId(), model);
+        if (!storage.containsKey(model.getId())) {
+            storage.put(model.getId(), model);
+        }
     }
 
     @Override
